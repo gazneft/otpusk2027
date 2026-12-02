@@ -17,6 +17,9 @@
     --shadow: 0 3px 14px rgba(15,23,42,.06);
     --c1: #2563eb; --c2: #16a34a; --c3: #ea580c;
     --c4: #9333ea; --c5: #dc2626;
+    --danger: #ef4444;
+    --success: #10b981;
+    --edit-glow: rgba(239, 68, 68, 0.25);
   }
   body.dark {
     --bg: #0f172a;
@@ -28,6 +31,9 @@
     --accent: #60a5fa;
     --accent-soft: #1e3a5f;
     --shadow: 0 3px 18px rgba(0,0,0,.35);
+    --danger: #f87171;
+    --success: #34d399;
+    --edit-glow: rgba(239, 68, 68, 0.4);
   }
 
   * { box-sizing: border-box; }
@@ -46,7 +52,7 @@
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120'><g fill='%2394a3b8' fill-opacity='0.055' font-family='Arial, sans-serif' font-weight='700' font-size='20'><text x='10' y='30' transform='rotate(-12 10 30)'>хуй</text><text x='100' y='30' transform='rotate(-12 100 30)'>хуй</text><text x='55' y='70' transform='rotate(-12 55 70)'>хуй</text><text x='145' y='70' transform='rotate(-12 145 70)'>хуй</text><text x='10' y='110' transform='rotate(-12 10 110)'>хуй</text><text x='100' y='110' transform='rotate(-12 100 110)'>хуй</text></g></svg>");
     background-attachment: fixed;
     background-size: cover, cover, cover, 180px 120px;
-    transition: background-color .3s, color .3s;
+    transition: background-color .3s, color .3s, box-shadow .3s;
     padding: 14px 18px 110px;
   }
   body.dark {
@@ -57,12 +63,35 @@
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120'><g fill='%23cbd5e1' fill-opacity='0.04' font-family='Arial, sans-serif' font-weight='700' font-size='20'><text x='10' y='30' transform='rotate(-12 10 30)'>хуй</text><text x='100' y='30' transform='rotate(-12 100 30)'>хуй</text><text x='55' y='70' transform='rotate(-12 55 70)'>хуй</text><text x='145' y='70' transform='rotate(-12 145 70)'>хуй</text><text x='10' y='110' transform='rotate(-12 10 110)'>хуй</text><text x='100' y='110' transform='rotate(-12 100 110)'>хуй</text></g></svg>");
   }
 
+  /* Стили для режима редактирования (освещение) */
+  body.edit-mode {
+    box-shadow: inset 0 0 120px rgba(239, 68, 68, 0.15);
+  }
+  body.edit-mode.dark {
+    box-shadow: inset 0 0 150px rgba(239, 68, 68, 0.25);
+  }
+  body.edit-mode header.top {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 0 2px var(--edit-glow), var(--shadow);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    transition: all .3s ease;
+  }
+  body.edit-mode .card {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 1px var(--danger), var(--shadow);
+    transition: all .3s ease;
+  }
+
   .wrap { max-width: 1480px; margin: 0 auto; }
 
   header.top {
     display: flex; flex-wrap: wrap; gap: 12px;
     align-items: center; justify-content: space-between;
     margin-bottom: 10px;
+    transition: all .3s ease;
   }
   .title-block h1 { font-size: 24px; margin: 0 0 2px; letter-spacing: -.3px; }
   .title-block .sub { color: var(--muted); font-size: 13.5px; margin: 0; max-width: 640px; line-height: 1.35; }
@@ -86,6 +115,10 @@
   .btn:active { transform: translateY(0); }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn.primary:hover { color: #fff; filter: brightness(1.06); }
+  .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .btn.danger:hover { color: #fff; filter: brightness(1.1); }
+  .btn.success { background: var(--success); border-color: var(--success); color: #fff; }
+  .btn.success:hover { color: #fff; filter: brightness(1.1); }
   .btn .ico { font-size: 15px; line-height: 1; }
 
   .card {
@@ -95,7 +128,7 @@
     padding: 16px 18px;
     margin-bottom: 10px;
     box-shadow: var(--shadow);
-    transition: background .3s, border-color .3s;
+    transition: background .3s, border-color .3s, box-shadow .3s;
   }
   .card:last-child { margin-bottom: 0; }
 
@@ -125,9 +158,20 @@
 
   .name { font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 8px; font-size: 15px; }
   .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; flex: 0 0 auto; }
-  .periods { color: var(--text); line-height: 1.45; font-size: 14px; }
-  .periods span { white-space: nowrap; }
-  .periods .dur { color: var(--muted); font-size: 13px; }
+
+  .periods { color: var(--text); line-height: 1.45; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .period-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card-2); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); transition: border-color .2s; }
+  body.edit-mode .period-item { border-color: var(--border); background: rgba(239, 68, 68, 0.05); }
+  body.edit-mode.dark .period-item { background: rgba(239, 68, 68, 0.1); }
+  .periods .dur { color: var(--muted); font-size: 13px; margin-left: 4px; }
+
+  .period-actions { display: flex; gap: 4px; }
+  .btn-mini { padding: 4px 8px; font-size: 12px; border-radius: 6px; cursor: pointer; border: none; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+  .btn-mini.edit { background: var(--accent-soft); color: var(--accent); }
+  .btn-mini.edit:hover { background: var(--accent); color: #fff; }
+  .btn-mini.del { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+  .btn-mini.del:hover { background: var(--danger); color: #fff; }
+
   .total { font-weight: 700; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 15px; }
 
   .gantt { overflow-x: auto; padding-bottom: 2px; }
@@ -194,7 +238,6 @@
 
   .note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
 
-  /* Тост: кликабелен, закрывается кликом по нему или по фону */
   .toast {
     position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 24px);
     background: var(--card); color: var(--text);
@@ -229,40 +272,54 @@
   }
   .error-overlay.show { opacity: 1; pointer-events: auto; }
   .error-overlay h2 {
-    color: #fff;
-    font-size: clamp(34px, 7vw, 84px);
-    font-weight: 900;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin: 0 0 18px;
-    line-height: 1.05;
-    text-shadow: 0 6px 30px rgba(0,0,0,.5);
+    color: #fff; font-size: clamp(34px, 7vw, 84px); font-weight: 900;
+    letter-spacing: 1px; text-transform: uppercase; margin: 0 0 18px;
+    line-height: 1.05; text-shadow: 0 6px 30px rgba(0,0,0,.5);
   }
-  .error-overlay .sub {
-    color: rgba(255,255,255,.85);
-    font-size: clamp(14px, 1.6vw, 20px);
-    font-weight: 500;
-    margin: 0;
-    letter-spacing: .5px;
-  }
-  .error-overlay .clicks {
-    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-    color: rgba(255,255,255,.5); font-size: 12px;
-  }
+  .error-overlay .sub { color: rgba(255,255,255,.85); font-size: clamp(14px, 1.6vw, 20px); font-weight: 500; margin: 0; letter-spacing: .5px; }
+  .error-overlay .clicks { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.5); font-size: 12px; }
   .error-overlay .clicks span { color: #f87171; font-weight: 700; }
 
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(15, 23, 42, .6);
+    backdrop-filter: blur(2px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1500;
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: auto; }
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%; max-width: 420px;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    transform: translateY(20px);
+    transition: transform .2s;
+  }
+  .modal-overlay.show .modal { transform: translateY(0); }
+  .modal h3 { margin: 0 0 16px; font-size: 20px; color: var(--text); }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .form-control {
+    width: 100%; padding: 10px 12px;
+    background: var(--card-2); border: 1px solid var(--border);
+    border-radius: 8px; font-size: 15px; color: var(--text);
+    outline: none; transition: border-color .2s;
+  }
+  .form-control:focus { border-color: var(--accent); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
   @media print {
-    body {
-      background: #fff !important; color: #000 !important; padding: 0;
-      -webkit-print-color-adjust: exact; print-color-adjust: exact;
-    }
+    body { background: #fff !important; color: #000 !important; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none !important; }
     body.dark { background: #fff !important; }
-    .toolbar, .legend, .toast, .note, .chip, .error-overlay { display: none !important; }
+    .toolbar, .legend, .toast, .note, .chip, .error-overlay, .modal-overlay, .btn-mini { display: none !important; }
     .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
-    table.has-selection tbody tr:not(.active) { opacity: 1; }
-    .gantt.has-selection .row:not(.active) { opacity: 1; }
-    .row:not(.active) .bar { opacity: .9; }
-    .title-block .sub { color: #444; }
+    body.edit-mode header.top { box-shadow: none; border: none; padding: 0; background: none; }
+    body.edit-mode .card { border-color: #ccc; box-shadow: none; }
   }
 
   @media (max-width: 640px) {
@@ -283,9 +340,10 @@
   <header class="top">
     <div class="title-block">
       <h1>График отсутствий — 2027</h1>
-      <p class="sub">Клик по сотруднику подсвечивает его периоды; повторный клик — сброс.</p>
+      <p class="sub">Клик по сотруднику подсвечивает его периоды. Нажмите «Редактировать», чтобы изменить график.</p>
     </div>
     <div class="toolbar">
+      <button class="btn" id="btnEdit"><span class="ico">✏️</span> <span id="editLabel">Редактировать</span></button>
       <button class="btn" id="btnPrint"><span class="ico">🖨</span> Печать</button>
       <button class="btn" id="btnTheme"><span class="ico">🌙</span> <span id="themeLabel">Тёмная тема</span></button>
       <button class="btn primary" id="btnFact"><span class="ico">🎲</span> Рандомный факт</button>
@@ -293,7 +351,10 @@
   </header>
 
   <div class="card">
-    <h2>Таблица периодов <span class="badge" id="selBadge" style="display:none"></span></h2>
+    <h2>
+      Таблица периодов <span class="badge" id="selBadge" style="display:none"></span>
+      <button class="btn success" id="btnAdd" style="display:none; margin-left: auto; font-size: 13px; padding: 4px 10px;">+ Добавить период</button>
+    </h2>
     <table id="tbl">
       <thead>
         <tr>
@@ -333,33 +394,40 @@
   <p class="clicks">Кликов для закрытия: <span id="errCounter">5</span></p>
 </div>
 
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">Добавить период</h3>
+    <form id="editForm" onsubmit="event.preventDefault(); savePeriod();">
+      <div class="form-group">
+        <label>Сотрудник</label>
+        <select id="formPerson" class="form-control" required></select>
+      </div>
+      <div class="form-group">
+        <label>Дата начала</label>
+        <input type="date" id="formStart" class="form-control" required min="2027-01-01" max="2027-12-31">
+      </div>
+      <div class="form-group">
+        <label>Количество дней</label>
+        <input type="number" id="formDays" class="form-control" required min="1" max="365" value="14">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal()">Отмена</button>
+        <button type="submit" class="btn primary">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
 const YEAR = 2027;
 const DAYS_IN_YEAR = 365;
 
-const data = [
-  { id: "kurm", name: "Курманов", color: "var(--c1)", periods: [
-    { start: "2027-04-12", days: 19 },
-    { start: "2027-08-01", days: 35 },
-  ]},
-  { id: "kanev", name: "Канев", color: "var(--c2)", periods: [
-    { start: "2027-07-01", days: 30 },
-  ]},
-  { id: "vazh", name: "Важенин", color: "var(--c3)", periods: [
-    { start: "2027-03-22", days: 12 },
-    { start: "2027-05-24", days: 19 },
-    { start: "2027-10-18", days: 17 },
-  ]},
-  { id: "siny", name: "Синяков", color: "var(--c4)", periods: [
-    { start: "2027-03-22", days: 21 },
-    { start: "2027-07-26", days: 21 },
-  ]},
-  { id: "kary", name: "Карягин", color: "var(--c5)", periods: [
-    { start: "2027-04-05", end: "2027-04-09" },
-    { start: "2027-05-31", end: "2027-07-04" },
-    { start: "2027-11-15", end: "2027-11-26" },
-    { start: "2027-12-27", end: "2027-12-30" },
-  ]},
+let data = [
+  { id: "kurm", name: "Курманов", color: "var(--c1)", periods: [ { start: "2027-04-12", days: 19 }, { start: "2027-08-01", days: 35 } ]},
+  { id: "kanev", name: "Канев", color: "var(--c2)", periods: [ { start: "2027-07-01", days: 30 } ]},
+  { id: "vazh", name: "Важенин", color: "var(--c3)", periods: [ { start: "2027-03-22", days: 12 }, { start: "2027-05-24", days: 19 }, { start: "2027-10-18", days: 17 } ]},
+  { id: "siny", name: "Синяков", color: "var(--c4)", periods: [ { start: "2027-03-22", days: 21 }, { start: "2027-07-26", days: 21 } ]},
+  { id: "kary", name: "Карягин", color: "var(--c5)", periods: [ { start: "2027-04-05", days: 5 }, { start: "2027-05-31", days: 35 }, { start: "2027-11-15", days: 12 }, { start: "2027-12-27", days: 4 } ]},
 ];
 
 const FACTS = [
@@ -482,20 +550,21 @@ function fmt(d) {
 }
 function periodRange(p) {
   const startDay = dayOfYear(p.start);
-  const endDay = p.days ? startDay + p.days - 1 : dayOfYear(p.end);
-  return { startDay, endDay, len: endDay - startDay + 1 };
+  const endDay = startDay + p.days - 1;
+  return { startDay, endDay, len: p.days };
 }
 function periodLabel(p) {
   const { len } = periodRange(p);
   const start = new Date(p.start + "T00:00:00");
-  const end = p.days ? addDays(p.start, p.days - 1) : new Date(p.end + "T00:00:00");
+  const end = addDays(p.start, p.days - 1);
   return `${fmt(start)}–${fmt(end)} <span class="dur">(${len} дн.)</span>`;
 }
 function totalDays(person) {
-  return person.periods.reduce((s, p) => s + periodRange(p).len, 0);
+  return person.periods.reduce((s, p) => s + p.days, 0);
 }
 
 let selectedId = null;
+let isEditMode = false;
 
 const tbody = document.getElementById("tbody");
 function renderTable() {
@@ -503,9 +572,26 @@ function renderTable() {
   data.forEach(person => {
     const tr = document.createElement("tr");
     tr.dataset.id = person.id;
+
+    let periodsHtml = `<div class="periods">`;
+    person.periods.forEach((p, index) => {
+      periodsHtml += `
+        <div class="period-item">
+          <span>${periodLabel(p)}</span>
+          ${isEditMode ? `
+            <div class="period-actions">
+              <button class="btn-mini edit" onclick="event.stopPropagation(); openModal('${person.id}', ${index})">✏️</button>
+              <button class="btn-mini del" onclick="event.stopPropagation(); deletePeriod('${person.id}', ${index})">✖</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    });
+    periodsHtml += `</div>`;
+
     tr.innerHTML = `
       <td><div class="name"><span class="dot" style="background:${person.color}"></span>${person.name}</div></td>
-      <td class="periods">${person.periods.map(p => `<div>${periodLabel(p)}</div>`).join("")}</td>
+      <td>${periodsHtml}</td>
       <td class="total">${totalDays(person)}</td>
     `;
     tr.addEventListener("click", () => selectPerson(person.id));
@@ -530,7 +616,7 @@ function renderGantt() {
     track.className = "track";
 
     person.periods.forEach(p => {
-      const { startDay, endDay, len } = periodRange(p);
+      const { startDay, len } = periodRange(p);
       const left = ((startDay - 1) / DAYS_IN_YEAR) * 100;
       const width = (len / DAYS_IN_YEAR) * 100;
       const bar = document.createElement("div");
@@ -538,7 +624,7 @@ function renderGantt() {
       bar.style.left = left + "%";
       bar.style.width = Math.max(width, 0.7) + "%";
       bar.style.background = person.color;
-      bar.title = `${person.name}: ${fmt(new Date(p.start+"T00:00:00"))}–${fmt(p.days?addDays(p.start,p.days-1):new Date(p.end+"T00:00:00"))} (${len} дн.)`;
+      bar.title = `${person.name}: ${fmt(new Date(p.start+"T00:00:00"))}–${fmt(addDays(p.start,p.days-1))} (${len} дн.)`;
       track.appendChild(bar);
     });
 
@@ -593,104 +679,175 @@ function applySelection() {
   }
 }
 
-document.getElementById("btnPrint").addEventListener("click", () => {
-  window.print();
+const btnEdit = document.getElementById("btnEdit");
+const editLabel = document.getElementById("editLabel");
+const btnAdd = document.getElementById("btnAdd");
+
+btnEdit.addEventListener("click", () => {
+  isEditMode = !isEditMode;
+  editLabel.textContent = isEditMode ? "Сохранить и выйти" : "Редактировать";
+  btnEdit.classList.toggle("danger", isEditMode);
+  btnEdit.classList.toggle("primary", !isEditMode);
+  btnAdd.style.display = isEditMode ? "inline-flex" : "none";
+
+  // Включаем/выключаем "освещение" для внимательности
+  document.body.classList.toggle("edit-mode", isEditMode);
+
+  if (!isEditMode) {
+    selectedId = null;
+    applySelection();
+  }
+  renderTable();
 });
+
+let editingPersonId = null;
+let editingPeriodIndex = -1;
+const modalOverlay = document.getElementById("modalOverlay");
+const formPerson = document.getElementById("formPerson");
+const formStart = document.getElementById("formStart");
+const formDays = document.getElementById("formDays");
+const modalTitle = document.getElementById("modalTitle");
+
+function populateSelect() {
+  formPerson.innerHTML = data.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+}
+
+function openModal(personId = null, periodIndex = -1) {
+  if (!data.length) return;
+  populateSelect();
+
+  editingPersonId = personId;
+  editingPeriodIndex = periodIndex;
+
+  if (personId !== null && periodIndex !== -1) {
+    modalTitle.textContent = "Изменить период";
+    const person = data.find(p => p.id === personId);
+    const period = person.periods[periodIndex];
+    formPerson.value = personId;
+    formStart.value = period.start;
+    formDays.value = period.days;
+  } else {
+    modalTitle.textContent = "Добавить период";
+    formPerson.value = data[0].id;
+    formStart.value = "2027-06-01";
+    formDays.value = "14";
+  }
+
+  modalOverlay.classList.add("show");
+}
+
+function closeModal() {
+  modalOverlay.classList.remove("show");
+}
+
+function savePeriod() {
+  const pId = formPerson.value;
+  const start = formStart.value;
+  const days = parseInt(formDays.value, 10);
+
+  if (!start || isNaN(days) || days < 1) {
+    alert("Заполните все поля корректно.");
+    return;
+  }
+
+  const startDay = dayOfYear(start);
+  if (startDay + days - 1 > 365) {
+    alert("Период выходит за границы 2027 года. Уменьшите количество дней.");
+    return;
+  }
+
+  const person = data.find(p => p.id === pId);
+
+  if (editingPersonId !== null && editingPeriodIndex !== -1) {
+    if (editingPersonId !== pId) {
+      const oldPerson = data.find(p => p.id === editingPersonId);
+      oldPerson.periods.splice(editingPeriodIndex, 1);
+      person.periods.push({ start, days });
+    } else {
+      person.periods[editingPeriodIndex] = { start, days };
+    }
+  } else {
+    person.periods.push({ start, days });
+  }
+
+  person.periods.sort((a, b) => dayOfYear(a.start) - dayOfYear(b.start));
+
+  closeModal();
+  renderTable();
+  renderGantt();
+  applySelection();
+  showToast(`✅ <b>Сохранено:</b> график для ${person.name} обновлён.`);
+}
+
+function deletePeriod(personId, periodIndex) {
+  if (!confirm("Вы уверены, что хотите удалить этот период?")) return;
+
+  const person = data.find(p => p.id === personId);
+  person.periods.splice(periodIndex, 1);
+
+  renderTable();
+  renderGantt();
+  applySelection();
+  showToast(`🗑 <b>Удалено:</b> период из графика ${person.name} убран.`);
+}
+
+btnAdd.addEventListener("click", () => openModal());
+modalOverlay.addEventListener("click", (e) => { if (e.target === modalOverlay) closeModal(); });
+
+document.getElementById("btnPrint").addEventListener("click", () => window.print());
 
 const btnTheme = document.getElementById("btnTheme");
 const themeLabel = document.getElementById("themeLabel");
-
 function setTheme(dark) {
   document.body.classList.toggle("dark", dark);
   themeLabel.textContent = dark ? "Светлая тема" : "Тёмная тема";
   btnTheme.querySelector(".ico").textContent = dark ? "☀️" : "🌙";
   try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch(e) {}
 }
-
-btnTheme.addEventListener("click", () => {
-  setTheme(!document.body.classList.contains("dark"));
-});
-
-try {
-  const saved = localStorage.getItem("theme");
-  if (saved === "dark") setTheme(true);
-} catch(e) {}
+btnTheme.addEventListener("click", () => setTheme(!document.body.classList.contains("dark")));
+try { if (localStorage.getItem("theme") === "dark") setTheme(true); } catch(e) {}
 
 let lastFactIdx = -1;
 let factClicks = 0;
-
 const errorOverlay = document.getElementById("errorOverlay");
 const errCounter = document.getElementById("errCounter");
 let errorClicksLeft = 0;
 let errorActive = false;
 
 function openError() {
-  errorActive = true;
-  errorClicksLeft = 5;
-  errCounter.textContent = errorClicksLeft;
-  errorOverlay.classList.add("show");
+  errorActive = true; errorClicksLeft = 5; errCounter.textContent = errorClicksLeft; errorOverlay.classList.add("show");
 }
-function closeError() {
-  errorActive = false;
-  errorOverlay.classList.remove("show");
-}
+function closeError() { errorActive = false; errorOverlay.classList.remove("show"); }
 errorOverlay.addEventListener("click", (e) => {
-  if (!errorActive) return;
-  if (e.button !== 0) return;
-  errorClicksLeft -= 1;
-  errCounter.textContent = Math.max(errorClicksLeft, 0);
+  if (!errorActive || e.button !== 0) return;
+  errorClicksLeft -= 1; errCounter.textContent = Math.max(errorClicksLeft, 0);
   if (errorClicksLeft <= 0) closeError();
 });
-errorOverlay.addEventListener("contextmenu", (e) => {
-  if (errorActive) e.preventDefault();
-});
+errorOverlay.addEventListener("contextmenu", (e) => { if (errorActive) e.preventDefault(); });
 
 document.getElementById("btnFact").addEventListener("click", () => {
-  if (errorActive) return;
+  if (errorActive || modalOverlay.classList.contains("show")) return;
   factClicks += 1;
   if (factClicks % 10 === 0) { openError(); return; }
 
   let idx;
   do { idx = Math.floor(Math.random() * FACTS.length); } while (FACTS.length > 1 && idx === lastFactIdx);
   lastFactIdx = idx;
-  const fact = FACTS[idx];
-  const person = data.find(p => fact.startsWith(p.name));
-  if (person) {
-    selectedId = person.id;
-    applySelection();
-  }
-  showToast(`🎲 <b>Факт:</b> ${fact}`);
+  showToast(`🎲 <b>Факт:</b> ${FACTS[idx]}`);
 });
 
-/* ---- Тост: показывается 15 секунд, закрывается кликом в любой области экрана ---- */
 let toastTimer = null;
 const toastEl = document.getElementById("toast");
-
-function hideToast() {
-  toastEl.classList.remove("show");
-  clearTimeout(toastTimer);
-}
-
+function hideToast() { toastEl.classList.remove("show"); clearTimeout(toastTimer); }
 function showToast(html, ms = 15000) {
-  toastEl.innerHTML = html;
-  toastEl.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, ms);
+  toastEl.innerHTML = html; toastEl.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, ms);
 }
-
-/* Клик по документу закрывает тост, если он открыт.
-   Останавливаем всплытие от кнопок, чтобы клик по ним не закрывал тост
-   до его показа (кнопка факта сама вызывает showToast). */
 document.addEventListener("click", (e) => {
   if (!toastEl.classList.contains("show")) return;
-  // если клик был по кнопке «Рандомный факт» — не закрываем, чтобы показать новый
-  if (e.target.closest && e.target.closest("#btnFact")) return;
-  // клик по оверлею ошибки обрабатывается отдельно
-  if (errorActive) return;
+  if (e.target.closest("#btnFact") || errorActive || modalOverlay.classList.contains("show")) return;
   hideToast();
 });
-
-// Клик по самому тосту тоже закрывает его (на всякий случай)
 toastEl.addEventListener("click", hideToast);
 
 renderTable();
